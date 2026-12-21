@@ -66,15 +66,20 @@ python3 -m venv .venv
 .venv/bin/python scripts/demo.py
 ```
 
-Run the Python scripts with the interpreter (`python scripts/x.py`) and the diagram render scripts with `bash` or PowerShell.
+Run the Python scripts with the interpreter (`.venv/bin/python scripts/demo.py` on Linux or macOS) and the diagram render scripts with `bash` or PowerShell.
 
-To try the service, start it (API and controller in one process, local backend) and use it from a second terminal. `--scale 60` makes one wall second one platform minute:
+In Bash on Linux or macOS, start the local service from the repository root. Leave it running in this terminal. The API and controller share one process, and `--scale 60` makes one wall second one platform minute.
 
 ```bash
-python -m ai_workload_platform up --scale 60
-python -m ai_workload_platform gen --seed 1 --jobs 20 --out outputs/trace.csv
-python -m ai_workload_platform replay outputs/trace.csv --scale 60 --wait
-python -m ai_workload_platform submit team-a --spec "{\"gpus\": 2, \"sim\": {\"runtime_s\": 300}}"
+.venv/bin/python -m ai_workload_platform up --scale 60
+```
+
+In a second Bash terminal, change to the same repository root. Use the same virtual environment to generate and replay a trace, then submit a single workload.
+
+```bash
+.venv/bin/python -m ai_workload_platform gen --seed 1 --jobs 20 --out outputs/trace.csv
+.venv/bin/python -m ai_workload_platform replay outputs/trace.csv --scale 60 --wait
+.venv/bin/python -m ai_workload_platform submit team-a --spec "{\"gpus\": 2, \"sim\": {\"runtime_s\": 300}}"
 ```
 
 To use PostgreSQL in Docker, run `docker compose up`. For the Kubernetes backend on a kind cluster, follow [deploy/README.md](deploy/README.md).
